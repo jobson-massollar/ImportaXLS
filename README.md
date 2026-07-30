@@ -1,2 +1,2 @@
 Importação dos arquivos XLS gerados pelo SIE no banco de dados
-Também pode criar o BD, se necessário
+A criação do BD deve ser feita através do "script SQL.sql"

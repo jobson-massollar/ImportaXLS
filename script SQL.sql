@@ -1,4 +1,37 @@
 /*----------------------------------------------------------------------------------
+ Total de alunos inscritos nas disciplinas do DIA (alunos do BSI e de outros)
+  Usar na consulta do total de alunos nas turmas
+ ----------------------------------------------------------------------------------*/
+
+select i.versao, i.codigo, i.turma, d.nome, count(*) as qtd
+from itens_diario i
+         inner join vw_disciplinas d on i.versao = d.versao and i.codigo = d.codigo
+where i.depto='DIA'
+group by i.versao, i.codigo, i.turma, d.nome
+order by i.turma asc, i.versao desc;
+
+select i.versao, i.codigo, i.turma, d.nome, A.qtd + coalesce(B.qtd, 0) as total, A.qtd as bsi, coalesce(B.qtd, 0) as outros
+from itens_diario i
+         inner join vw_disciplinas d on i.versao = d.versao and i.codigo = d.codigo
+         inner join (
+    select i.versao, i.codigo, i.turma, count(*) as qtd
+    from itens_diario i
+             inner join vw_disciplinas d on i.versao = d.versao and i.codigo = d.codigo
+    where i.depto='DIA' and substring(i.matricula, 6, 3) = '210'
+    group by i.versao, i.codigo, i.turma
+) A on i.versao = A.versao and i.codigo = A.codigo and i.turma = A.turma
+         left join (
+    select i.versao, i.codigo, i.turma, count(*) as qtd
+    from itens_diario i
+             inner join vw_disciplinas d on i.versao = d.versao and i.codigo = d.codigo
+    where i.depto='DIA' and substring(i.matricula, 6, 3) <> '210'
+    group by i.versao, i.codigo, i.turma
+) B on i.versao = B.versao and i.codigo = B.codigo and i.turma = B.turma
+where i.depto='DIA'
+group by i.versao, i.codigo, i.turma, d.nome, A.qtd, B.qtd
+order by i.turma asc, i.versao desc;
+
+/*----------------------------------------------------------------------------------
  Alunos inscritos em disciplinas diferentes da versão do seu currículo
  ----------------------------------------------------------------------------------*/
 select i.*, a.matricula, a.nome, a.versao, d.versao

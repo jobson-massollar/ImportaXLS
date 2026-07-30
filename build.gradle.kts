@@ -21,6 +21,8 @@ dependencies {
     implementation("org.jetbrains.exposed:exposed-kotlin-datetime:$exposedVersion")
     implementation("org.jetbrains.exposed:exposed-dao:$exposedVersion")
     implementation("org.jetbrains.exposed:exposed-jdbc:$exposedVersion")
+    implementation("ch.qos.logback:logback-classic:1.5.38")
+    implementation("org.apache.logging.log4j:log4j-to-slf4j:2.26.1")
     implementation("org.postgresql:postgresql:42.7.11")
     implementation("com.github.ajalt.clikt:clikt:5.1.0")
     testImplementation("org.jetbrains.kotlin:kotlin-test")

@@ -5,7 +5,7 @@ import org.jetbrains.exposed.v1.core.Table
 object Disciplinas: Table(name = "disciplinas")  {
     val id = uuid("id")
     val versao = varchar("versao", 6)
-    val codigo = varchar("codigo", 10).index()
+    val codigo = varchar("codigo", 10)
     val nome = varchar("nome", 100)
     val periodo = integer("periodo")
     val creditos = integer("creditos")
@@ -16,6 +16,7 @@ object Disciplinas: Table(name = "disciplinas")  {
     override val primaryKey = PrimaryKey(Disciplinas.id)
 
     init {
-        index("IDX_DISCIPLINA_CODIGO_VERSAO_AULA", isUnique = true, codigo, versao, aula)
+        index("DISCIPLINA_VERSAO_CODIGO_AULA_UNIQUE", isUnique = true, versao, codigo, aula)
+        index("DISCIPLINA_VERSAO_CODIGO_IDX", isUnique = false, versao, codigo)
     }
 }

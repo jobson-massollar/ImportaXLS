@@ -10,8 +10,8 @@ object PreRequisitos: Table(name = "pre_requisitos")  {
     override val primaryKey = PrimaryKey(Disciplinas.id)
 
     init {
-        index("IDX_PRE_REQUISITOS_VERSAO_CODIGO_CODIGO_PRE_REQ", isUnique = true, versao, codigo, codigoPreReq)
-        index("IDX_PRE_REQUISITOS_VERSAO_CODIGO", isUnique = false, versao, codigo)
+        index("PRE_REQUISITOS_VERSAO_CODIGO_CODIGO_PRE_REQ_UNIQUE", isUnique = true, versao, codigo, codigoPreReq)
+        index("PRE_REQUISITOS_VERSAO_CODIGO_IDX", isUnique = false, versao, codigo)
+        index("PRE_REQUISITOS_VERSAO_CODIGO_PRE_REQ_IDX", isUnique = false, versao, codigo)
     }
-
 }
