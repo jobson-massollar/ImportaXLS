@@ -148,7 +148,7 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
     }
 
     private fun readInscricoes(): Sequence<Inscricao> = sequence {
-        val inscricaoXLS = listOf(13, 4, 11, 14, 10, 15, 16, 2, 19, 3)
+        val inscricaoXLS = listOf(13, 1, 4, 5, 11, 14, 10, 15, 16, 2, 19, 3)
         val df = LocalDate.Format {
             day()
             char('/')
@@ -157,7 +157,7 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
             year()
         }
         val tf = LocalTime.Format {
-            hour()
+            amPmHour()
             char(':')
             minute()
             char(':')
@@ -171,13 +171,15 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
                 line[map[0]],
                 line[map[1]],
                 line[map[2]],
-                line[map[3]].toInt(),
+                line[map[3]],
                 line[map[4]],
                 line[map[5]].toInt(),
-                line[map[6]][0].digitToInt(),
-                LocalDate.parse(line[map[7]], df),
-                LocalTime.parse(line[map[8]], tf),
-                line[map[9]].transform { LocalDate.parse(this, df) }
+                line[map[6]],
+                line[map[7]].toInt(),
+                line[map[8]][0].digitToInt(),
+                LocalDate.parse(line[map[9]], df),
+                LocalTime.parse(line[map[10]], tf),
+                line[map[11]].transform { LocalDate.parse(this, df) }
             )
         }
     }

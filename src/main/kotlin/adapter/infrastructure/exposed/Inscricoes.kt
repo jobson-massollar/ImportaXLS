@@ -7,7 +7,9 @@ import org.jetbrains.exposed.v1.datetime.time
 object Inscricoes: Table(name = "inscricoes") {
     val id = uuid("id")
     val matricula = varchar("matricula", 14).index()
+    val nomeAluno = varchar("nome_aluno", 100)
     val codigo = varchar("codigo", 10).index()
+    val nome = varchar("nome", 100)
     val turma = varchar("turma", 10)
     val situacao = integer("situacao").index()
     val descricao = varchar("descricao", 50).index()

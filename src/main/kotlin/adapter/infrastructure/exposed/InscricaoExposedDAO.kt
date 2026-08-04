@@ -2,11 +2,13 @@ package adapter.infrastructure.exposed
 
 import adapter.infrastructure.exposed.Inscricoes.ano
 import adapter.infrastructure.exposed.Inscricoes.codigo
+import adapter.infrastructure.exposed.Inscricoes.nome
 import adapter.infrastructure.exposed.Inscricoes.dataProcessamento
 import adapter.infrastructure.exposed.Inscricoes.dataSolicitacao
 import adapter.infrastructure.exposed.Inscricoes.descricao
 import adapter.infrastructure.exposed.Inscricoes.horaSolicitacao
 import adapter.infrastructure.exposed.Inscricoes.matricula
+import adapter.infrastructure.exposed.Inscricoes.nomeAluno
 import adapter.infrastructure.exposed.Inscricoes.periodo
 import adapter.infrastructure.exposed.Inscricoes.situacao
 import adapter.infrastructure.exposed.Inscricoes.turma
@@ -27,7 +29,9 @@ class InscricaoExposedDAO: IInscricaoDAO {
             Inscricoes.insert {
                 it[Inscricoes.id] = dto.id!!
                 it[matricula] = dto.matricula
+                it[nomeAluno] = dto.nomeAluno
                 it[codigo] = dto.codigo
+                it[nome] = dto.nome
                 it[turma] = dto.turma
                 it[situacao] = dto.situacao
                 it[descricao] = dto.descricao
@@ -44,7 +48,9 @@ class InscricaoExposedDAO: IInscricaoDAO {
         transaction {
             Inscricoes.update({ Inscricoes.id eq dto.id!! }) {
                 it[matricula] = dto.matricula
+                it[nomeAluno] = dto.nomeAluno
                 it[codigo] = dto.codigo
+                it[nome] = dto.nome
                 it[turma] = dto.turma
                 it[situacao] = dto.situacao
                 it[descricao] = dto.descricao
@@ -68,7 +74,9 @@ class InscricaoExposedDAO: IInscricaoDAO {
             Inscricoes.selectAll().map {
                 InscricaoDTO(it[Inscricoes.id],
                     it[matricula],
+                    it[nomeAluno],
                     it[codigo],
+                    it[nome],
                     it[turma],
                     it[situacao],
                     it[descricao],
@@ -94,7 +102,9 @@ class InscricaoExposedDAO: IInscricaoDAO {
                 {dto ->
                     this[Inscricoes.id] = dto.id!!
                     this[matricula] = dto.matricula
+                    this[nomeAluno] = dto.nomeAluno
                     this[codigo] = dto.codigo
+                    this[nome] = dto.nome
                     this[turma] = dto.turma
                     this[situacao] = dto.situacao
                     this[descricao] = dto.descricao

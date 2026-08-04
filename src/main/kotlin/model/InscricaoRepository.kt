@@ -10,5 +10,18 @@ class InscricaoRepository: Repository<Inscricao, IInscricaoDAO, InscricaoDTO>() 
 
     override fun createDTO(e: Inscricao) = InscricaoDTO.fromEntity(e)
 
-    override fun createEntity(dto: InscricaoDTO) = Inscricao.of(dto.matricula, dto.codigo, dto.turma, dto.situacao, dto.descricao, dto.ano, dto.periodo, dto.dataSolicitacao, dto.horaSolicitacao, dto.dataProcessamento)
+    override fun createEntity(dto: InscricaoDTO) = Inscricao.of(
+        dto.matricula,
+        dto.nomeAluno,
+        dto.codigo,
+        dto.nome,
+        dto.turma,
+        dto.situacao,
+        dto.descricao,
+        dto.ano,
+        dto.periodo,
+        dto.dataSolicitacao,
+        dto.horaSolicitacao,
+        dto.dataProcessamento
+    )
 }
