@@ -172,7 +172,7 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
                 line[map[1]],
                 line[map[2]],
                 line[map[3]],
-                line[map[4]],
+                line[map[4]].uppercase(),
                 line[map[5]].toInt(),
                 line[map[6]],
                 line[map[7]].toInt(),
@@ -195,7 +195,7 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
                 depto,
                 line[map[3]],
                 line[map[4]],
-                line[map[5]]
+                line[map[5]].uppercase()
             )
         }
     }
