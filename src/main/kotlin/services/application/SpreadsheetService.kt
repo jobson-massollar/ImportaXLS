@@ -73,7 +73,7 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
     }
 
     private fun readAlunos(): Sequence<Aluno> = sequence {
-        val alunoXLS = listOf(8, 1, 2, 3, 9, 4, 5, 11)
+        val alunoXLS = listOf(8, 1, 2, 3, 13, 9, 4, 5, 11)
         val df = LocalDate.Format {
             day()
             char('/')
@@ -88,10 +88,11 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
                 line[map[1]],
                 line[map[2]][0],
                 line[map[3]].transform { LocalDate.parse(this, df) },
-                line[map[4]],
+                line[map[4]].transform("") { this.replace(".", "").replace("-", "") },
                 line[map[5]],
                 line[map[6]],
-                line[map[7]].transform { LocalDate.parse(this, df) }
+                line[map[7]],
+                line[map[8]].transform { LocalDate.parse(this, df) }
             )
         }
     }
@@ -148,7 +149,7 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
     }
 
     private fun readInscricoes(): Sequence<Inscricao> = sequence {
-        val inscricaoXLS = listOf(13, 1, 4, 5, 11, 14, 10, 15, 16, 2, 19, 3)
+        val inscricaoXLS = listOf(13, 1, 4, 5, 11, 8, 14, 10, 15, 16, 2, 19, 3)
         val df = LocalDate.Format {
             day()
             char('/')
@@ -174,12 +175,13 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
                 line[map[3]],
                 line[map[4]].uppercase(),
                 line[map[5]].toInt(),
-                line[map[6]],
-                line[map[7]].toInt(),
-                line[map[8]][0].digitToInt(),
-                LocalDate.parse(line[map[9]], df),
-                LocalTime.parse(line[map[10]], tf),
-                line[map[11]].transform { LocalDate.parse(this, df) }
+                line[map[6]].toInt(),
+                line[map[7]],
+                line[map[8]].toInt(),
+                line[map[9]][0].digitToInt(),
+                LocalDate.parse(line[map[10]], df),
+                LocalTime.parse(line[map[11]], tf),
+                line[map[12]].transform { LocalDate.parse(this, df) }
             )
         }
     }

@@ -11,6 +11,7 @@ object Inscricoes: Table(name = "inscricoes") {
     val codigo = varchar("codigo", 10).index()
     val nome = varchar("nome", 100)
     val turma = varchar("turma", 10)
+    val prioridade = integer("prioridade").index()
     val situacao = integer("situacao").index()
     val descricao = varchar("descricao", 50).index()
     val ano = integer("ano")

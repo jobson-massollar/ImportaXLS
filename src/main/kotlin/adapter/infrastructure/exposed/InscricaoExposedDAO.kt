@@ -10,6 +10,7 @@ import adapter.infrastructure.exposed.Inscricoes.horaSolicitacao
 import adapter.infrastructure.exposed.Inscricoes.matricula
 import adapter.infrastructure.exposed.Inscricoes.nomeAluno
 import adapter.infrastructure.exposed.Inscricoes.periodo
+import adapter.infrastructure.exposed.Inscricoes.prioridade
 import adapter.infrastructure.exposed.Inscricoes.situacao
 import adapter.infrastructure.exposed.Inscricoes.turma
 import org.jetbrains.exposed.v1.core.eq
@@ -33,6 +34,7 @@ class InscricaoExposedDAO: IInscricaoDAO {
                 it[codigo] = dto.codigo
                 it[nome] = dto.nome
                 it[turma] = dto.turma
+                it[prioridade] = dto.prioridade
                 it[situacao] = dto.situacao
                 it[descricao] = dto.descricao
                 it[ano] = dto.ano
@@ -52,6 +54,7 @@ class InscricaoExposedDAO: IInscricaoDAO {
                 it[codigo] = dto.codigo
                 it[nome] = dto.nome
                 it[turma] = dto.turma
+                it[prioridade] = dto.prioridade
                 it[situacao] = dto.situacao
                 it[descricao] = dto.descricao
                 it[ano] = dto.ano
@@ -78,6 +81,7 @@ class InscricaoExposedDAO: IInscricaoDAO {
                     it[codigo],
                     it[nome],
                     it[turma],
+                    it[prioridade],
                     it[situacao],
                     it[descricao],
                     it[ano],
@@ -106,6 +110,7 @@ class InscricaoExposedDAO: IInscricaoDAO {
                     this[codigo] = dto.codigo
                     this[nome] = dto.nome
                     this[turma] = dto.turma
+                    this[prioridade] = dto.prioridade
                     this[situacao] = dto.situacao
                     this[descricao] = dto.descricao
                     this[ano] = dto.ano

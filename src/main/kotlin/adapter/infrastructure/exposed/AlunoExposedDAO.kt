@@ -6,6 +6,7 @@ import adapter.infrastructure.exposed.Alunos.cidade
 import adapter.infrastructure.exposed.Alunos.complemento
 import adapter.infrastructure.exposed.Alunos.dataEvasao
 import adapter.infrastructure.exposed.Alunos.dataNasc
+import adapter.infrastructure.exposed.Alunos.cpf
 import adapter.infrastructure.exposed.Alunos.email
 import adapter.infrastructure.exposed.Alunos.evasao
 import adapter.infrastructure.exposed.Alunos.ingresso
@@ -38,6 +39,7 @@ class AlunoExposedDAO: IAlunoDAO {
                 it[nome] = dto.nome
                 it[sexo] = dto.sexo
                 it[dataNasc] = dto.dataNasc
+                it[cpf] = dto.cpf
                 it[versao] = dto.versao
                 it[ingresso] = dto.ingresso
                 it[evasao] = dto.evasao
@@ -62,6 +64,7 @@ class AlunoExposedDAO: IAlunoDAO {
                 it[nome] = dto.nome
                 it[sexo] = dto.sexo
                 it[dataNasc] = dto.dataNasc
+                it[cpf] = dto.cpf
                 it[versao] = dto.versao
                 it[ingresso] = dto.ingresso
                 it[evasao] = dto.evasao
@@ -94,6 +97,7 @@ class AlunoExposedDAO: IAlunoDAO {
                     it[nome],
                     it[sexo],
                     it[dataNasc],
+                    it[cpf],
                     it[versao],
                     it[ingresso],
                     it[evasao],
@@ -128,6 +132,7 @@ class AlunoExposedDAO: IAlunoDAO {
                     this[nome] = dto.nome
                     this[sexo] = dto.sexo
                     this[dataNasc] = dto.dataNasc
+                    this[cpf] = dto.cpf
                     this[versao] = dto.versao
                     this[ingresso] = dto.ingresso
                     this[evasao] = dto.evasao

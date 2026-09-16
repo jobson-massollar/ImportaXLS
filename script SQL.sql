@@ -275,6 +275,26 @@ where (vih.codigo = 'TMT0001' or vih.codigo = 'TMT0002') and (vih.situacao = 1 o
 order by vih.matricula
 
 /*
+Alunos e períodos sem lançamento no histórico
+*/
+select T.matricula, T.nome, T.email, T.versao, concat(T.ano, '/', T.periodo) as "sem hist"
+from (
+	select vaa.matricula, vaa.nome, vaa.email, vaa.versao, T.ano, T.periodo
+	from vw_alunos_ativos vaa
+	cross join (
+		select ih.ano, ih.periodo
+		from itens_historico ih 
+		where ih.periodo = 1 or ih.periodo = 2
+		group by ih.ano, ih.periodo
+		order by ih.ano, ih.periodo
+	) T 
+	where T.ano > (substring(vaa.matricula, 1, 4)::integer) or (T.ano = (substring(vaa.matricula, 1, 4)::integer) and T.periodo >= (substring(vaa.matricula, 5, 1)::integer))
+) T
+left join itens_historico ih on ih.matricula = T.matricula and ih.ano = T.ano and ih.periodo = T.periodo
+where ih.periodo is null and T.ano*10+T.periodo <> 20262
+order by T.matricula
+
+/*---------------------------------------------------------------------------------
 Jubilamento:
 - Aluno sem inscrições no período atual E 4 trancamentos (ABANDONO)
 - Limites: 12 períodos + trancamentos + extensão + pandemia
@@ -282,9 +302,9 @@ Jubilamento:
 -   17 períodos com 1 período de extensão
 -   18 períodos com 2 períodos de extensão
 - Aluno não formado onde período atual > período limite (PRAZO)
-*/
+-----------------------------------------------------------------------------------*/
 
-/*
+/*---------------------------------------------------------------------------------
 HorasEletivas(eletivasCursadas, eletivasMatriculadas)
 cursadas = pegar máximo 2 com as maiores cargas horárias de eletivasCursadas
 
@@ -296,9 +316,9 @@ total = eletivasCursadas + eletivasMatriculadas
 validas = pegar máximo 2 com as maiores cargas horárias de total
 
 retornar max(120, validas.horas)
-*/
+-----------------------------------------------------------------------------------*/
 
-/*
+/*---------------------------------------------------------------------------------
 Grade 2023.2
 IOB IOP IEL / NOB HOP ELC / TOB
 
@@ -314,5 +334,97 @@ Inscrições NÃO OK
 - Matriculadas < 3
 - Não Formado
 - Não formando: NOB + IOB < TOB || (HOP + IOP + horasEletivas(HEL, IEL) < 600)
-*/
+-----------------------------------------------------------------------------------*/
+
+/* -------------------------------------------------------------------------------- */
+
+-- Lista de alunos e disciplinas que eles estão aptos a cursar (tem os pré-requisitos),
+-- mas não estão matriculados
+select T.matricula, T.nome_aluno, T.codigo, T.nome_disciplina, T.prereq
+from (
+	select AD.matricula, AD.nome_aluno, AD.codigo, AD.nome_disciplina, pr.codigo_pre_req as prereq
+	count(CASE WHEN ihpr.codigo IS NULL THEN 1 END) over (partition by AD.matricula, AD.codigo) as qtd_pendente
+	from (
+		select va.matricula, va.nome as nome_aluno, vd.codigo, vd.nome as nome_disciplina
+		from vw_alunos va 
+		cross join vw_disciplinas vd
+		where va.versao = '2023/2' and vd.versao = '2023/2' and vd.tipo = 'Obrigatória'
+	) AD
+	left join (
+		select ih.matricula, ih.codigo
+		from itens_historico ih 
+		where ih.ano > 2014 and ih.versao ='2023/2' and (ih.situacao = 1 or ih.situacao = 4 or ih.situacao = 7 or ih.situacao = 8 or ih.situacao = 11 or ih.situacao = 10)
+	) APR on AD.matricula = APR.matricula and AD.codigo = APR.codigo
+	left join pre_requisitos pr on pr.codigo = AD.codigo
+	left join itens_historico ihpr on ihpr.matricula = AD.matricula and ihpr.codigo = pr.codigo_pre_req  and ihpr.versao = '2023/2' and (ihpr.situacao = 1 or ihpr.situacao = 4 or ihpr.situacao = 7 or ihpr.situacao = 8 or ihpr.situacao = 11)
+	where APR.matricula is null
+) T
+--where T.qtd_pendente = 0
+group by T.matricula, T.nome_aluno, T.codigo, T.nome_disciplina
+order by T.nome_aluno, T.nome_disciplina;
+
+-- Lista de disciplinas e quantidade de alunos que estão aptos a cursar (tem os pré-requisitos), 
+-- mas não estão matriculados
+select T.codigo, T.nome_disciplina, count(*) as qtd_aptos
+from (
+	select AD.matricula, AD.nome_aluno, AD.codigo, AD.nome_disciplina, 
+	count(CASE WHEN ihpr.codigo IS NULL THEN 1 END) over (partition by AD.matricula, AD.codigo) as qtd_pendente
+	from (
+		select va.matricula, va.nome as nome_aluno, vd.codigo, vd.nome as nome_disciplina
+		from vw_alunos va 
+		cross join vw_disciplinas vd
+		where va.versao = '2023/2' and vd.versao = '2023/2' and vd.tipo = 'Obrigatória'
+	) AD
+	left join (
+		select ih.matricula, ih.codigo
+		from itens_historico ih 
+		where ih.ano > 2014 and ih.versao ='2023/2' and (ih.situacao = 1 or ih.situacao = 4 or ih.situacao = 7 or ih.situacao = 8 or ih.situacao = 11 or ih.situacao = 10)
+	) APR on AD.matricula = APR.matricula and AD.codigo = APR.codigo
+	left join pre_requisitos pr on pr.codigo = AD.codigo
+	left join itens_historico ihpr on ihpr.matricula = AD.matricula and ihpr.codigo = pr.codigo_pre_req  and ihpr.versao = '2023/2' and (ihpr.situacao = 1 or ihpr.situacao = 4 or ihpr.situacao = 7 or ihpr.situacao = 8 or ihpr.situacao = 11)
+	where APR.matricula is null
+) T
+where T.qtd_pendente = 0
+group by T.codigo, T.nome_disciplina
+order by count(*) desc;
+
+-- Disciplinas obrigatórias e alunos matriculados nesse período
+select i.codigo, count(*) as qtd_matriculados
+from vw_itens_diario i
+inner join vw_disciplinas vd on i.versao = vd.versao and i.codigo = vd.codigo 
+where i.versao = '2023/2' and substring(i.matricula, 6, 3) = '210' and vd.tipo = 'Obrigatória'
+group by i.codigo
+order by i.codigo;
+
+-- Disciplinas obrigatórias e alunos matriculados em determinado período
+select ih.codigo, count(*) as qtd_matriculados
+from itens_historico ih 
+inner join vw_disciplinas vd on ih.versao = vd.versao and ih.codigo = vd.codigo 
+where ih.versao = '2023/2' and ih.situacao = 10 and ih.ano = 2026 and ih.periodo = 2 and vd.tipo = 'Obrigatória'
+group by ih.codigo
+order by ih.codigo;
+
+-- Matrícula e código de disciplinas onde o aluno foi reprovado (não sabe se está matriculado ou não na disciplina)
+select ih.codigo, ih.nome, vaa.matricula, vaa.nome
+from vw_alunos_ativos vaa
+inner join itens_historico ih on vaa.matricula = ih.matricula
+inner join vw_disciplinas vd on vd.codigo = ih.codigo
+where vd.versao = '2023/2' and ih.versao = '2023/2' and (ih.situacao = 2 or ih.situacao = 3 or ih.situacao = 9)
+group by ih.codigo, ih.nome, vaa.matricula, vaa.nome
+
+-- Situação final da inscrição por aluno e disciplina (aceita, falta de vagas, falta de pré-req, ec.)
+select T.matricula, insc.nome_aluno, T.codigo, insc.nome, insc.situacao, insc.descricao, T.dh_solicitacao
+from(
+select insc.matricula, insc.codigo, max(insc.dt_solicitacao + insc.hora_solicitacao) as dh_solicitacao
+from inscricoes insc
+inner join vw_disciplinas vd on vd.codigo = insc.codigo
+where substring(insc.matricula, 6, 3) = '210'
+group by insc.matricula, insc.nome_aluno, insc.codigo, insc.nome
+order by insc.nome, insc.nome_aluno
+) T
+inner join inscricoes insc on insc.matricula  = T.matricula and insc.codigo = T.codigo and (insc.dt_solicitacao + insc.hora_solicitacao) = T.dh_solicitacao
+order by insc.nome, insc.nome_aluno 
+
+
+
 

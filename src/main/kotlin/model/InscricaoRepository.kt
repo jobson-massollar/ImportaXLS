@@ -16,6 +16,7 @@ class InscricaoRepository: Repository<Inscricao, IInscricaoDAO, InscricaoDTO>() 
         dto.codigo,
         dto.nome,
         dto.turma,
+        dto.prioridade,
         dto.situacao,
         dto.descricao,
         dto.ano,

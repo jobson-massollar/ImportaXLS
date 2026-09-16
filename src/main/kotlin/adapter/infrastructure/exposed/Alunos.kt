@@ -9,6 +9,7 @@ object Alunos: Table(name = "alunos") {
     val nome = varchar("nome", 100)
     val sexo = char("sexo")
     val dataNasc = date("dt_nasc").nullable()
+    val cpf = varchar("cpf", 11)
     val versao = varchar("versao", 6)
     val logradouro = varchar("logradouro", 100)
     val numero = varchar("numero", 10)
