@@ -98,9 +98,9 @@ class SpreadsheetService(val spreadSheet: Spreadsheet) {
     }
 
     private fun readDadosAlunos(): Sequence<DadosAluno> = sequence {
-        val dadosAlunoXLS = listOf(1, 2, 11, 12, 3, 7, 8, 5, 13, 4)
+        val dadosAlunoXLS = listOf(1, 2, 12, 13, 3, 8, 9, 6, 14, 4)
 
-        readSpreadsheet(14,dadosAlunoXLS) { line, map ->
+        readSpreadsheet(15,dadosAlunoXLS) { line, map ->
             DadosAluno(
                 line[map[0]],
                 line[map[1]].toEmpty(),
